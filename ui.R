@@ -161,15 +161,11 @@ ui <- fluidPage(
     )
   ),
   
-  # ==========================================
   # APPLICATION LAYOUT
-  # ==========================================
   
   sidebarLayout(
     
-    # ========================================
     # SIDEBAR: PATIENT FILTERS
-    # ========================================
     
     sidebarPanel(
       
@@ -227,25 +223,179 @@ ui <- fluidPage(
       hr(),
       
       p(
-        class = "description",
-        "These filters apply to all three tabs."
+        class = "description"
       )
       
     ),
     
-    # ========================================
     # MAIN PANEL
-    # ========================================
     
     mainPanel(
       
       width = 9,
       
       tabsetPanel(
+        # About the Study tab
         
-        # ====================================
-        # TAB 1: POPULATION OVERVIEW
-        # ====================================
+        tabPanel(
+          "About the Study",
+          
+          br(),
+          
+          h3("About the DIG Trial"),
+          
+          p(
+            "The Digitalis Investigation Group (DIG) Trial
+    investigated the effects of digoxin on clinical
+    outcomes in patients with heart failure."
+          ),
+          
+          p(
+            "The dataset explored in this application contains
+    information on 6,800 patients allocated to either
+    digoxin or placebo."
+          ),
+          
+          hr(),
+          
+          # Study population
+          
+          fluidRow(
+            
+            column(
+              4,
+              wellPanel(
+                h4("Study Participants"),
+                h2("6,800")
+              )
+            ),
+            
+            column(
+              4,
+              wellPanel(
+                h4("Digoxin Group"),
+                h2("3,397")
+              )
+            ),
+            
+            column(
+              4,
+              wellPanel(
+                h4("Placebo Group"),
+                h2("3,403")
+              )
+            )
+            
+          ),
+          
+          hr(),
+          
+          # Application purpose
+          
+          h3("Application Objectives"),
+          
+          p(
+            "The DIG Trial Explorer is an interactive clinical
+    data application designed to facilitate the
+    exploration of patient characteristics, clinical
+    measurements and treatment outcomes."
+          ),
+          
+          p(
+            "The application uses interactive visualisations,
+    summary statistics and clinical outcome tables
+    to make clinical trial data accessible and
+    understandable."
+          ),
+          
+          hr(),
+          
+          # Navigation guidance
+          
+          h3("Explore the Application"),
+          
+          h4("1. Population Overview"),
+          
+          p(
+            "Explore patient demographics, age distribution
+    and treatment group composition."
+          ),
+          
+          h4("2. Clinical Characteristics"),
+          
+          p(
+            "Investigate body mass index, serum potassium,
+    serum creatinine and blood pressure across
+    different patient groups."
+          ),
+          
+          h4("3. Treatment and Outcomes"),
+          
+          p(
+            "Compare mortality, hospitalization,
+    cardiovascular hospitalization, worsening
+    heart failure hospitalization and digoxin
+    toxicity hospitalization."
+          ),
+          
+          hr(),
+          
+          # User guidance
+          
+          h3("How to Use the Application"),
+          
+          p(
+            "Use the patient filters to select a population
+    of interest. Navigate between the analytical tabs
+    and select clinical measurements, outcomes and
+    comparison groups to explore relationships
+    within the dataset."
+          ),
+          
+          hr(),
+          
+          # Design philosophy
+          
+          h3("Design Philosophy"),
+          
+          p(
+            "A user-centred design approach guides the
+    application layout and functionality.
+    Intuitive controls, consistent navigation and
+    informative visualisations support efficient
+    exploration of clinical trial data without
+    requiring programming knowledge."
+          ),
+          
+          hr(),
+          
+          # Limitations
+          
+          h3("Interpretation and Limitations"),
+          
+          p(
+            "The application provides descriptive and
+    exploratory analyses. Observed differences
+    do not independently establish statistical
+    significance or provide clinical treatment
+    recommendations."
+          ),
+          
+          hr(),
+          
+          # Acknowledgements
+          
+          h3("About the Developers"),
+          
+          p("Developed by Dorothy Aseru and Ahmad."),
+          
+          p("HDS5105 - Assignment 5"),
+          
+          p("University of Galway, 2026")
+          
+        ),
+        
+        # TAB1POPULATION OVERVIEW
         
         tabPanel(
           
@@ -334,9 +484,7 @@ ui <- fluidPage(
           
         ),
         
-        # ====================================
-        # TAB 2: CLINICAL CHARACTERISTICS
-        # ====================================
+        # TAB2 CLINICAL CHARACTERISTICS
         
         tabPanel(
           
@@ -414,9 +562,7 @@ ui <- fluidPage(
           
         ),
         
-        # ====================================
-        # TAB 3: TREATMENT AND OUTCOMES
-        # ====================================
+        # TAB3 TREATMENT AND OUTCOMES
         
         tabPanel(
           
