@@ -51,7 +51,7 @@ ui <- fluidPage(
       h4("Clinical Exploration"),
       
       selectInput(
-        inputId = "clinical",
+        inputId = "clinical_variable",
         label = "Select clinical measurement",
         choices = c(
           "Body mass index" = "BMI",
@@ -82,7 +82,7 @@ ui <- fluidPage(
       ),
       
       selectInput(
-        inputId = "group",
+        inputId = "compare_by",
         label = "Compare by",
         choices = c(
           "Treatment group" = "TRTMT",
