@@ -1,28 +1,14 @@
-# Load required libraries
 library(shiny)
 library(tidyverse)
 # Import the DIG dataset
 dig.df <- read_csv("data/DIG.csv")
-# Select relevant variables
+# Select the relevant variables
 dig.df <- dig.df %>%
   select(
-    ID,
-    TRTMT,
-    AGE,
-    SEX,
-    BMI,
-    KLEVEL,
-    CREAT,
-    DIABP,
-    SYSBP,
-    HYPERTEN,
-    CVD,
-    WHF,
-    DIG,
-    HOSP,
-    HOSPDAYS,
-    DEATH,
-    DEATHDAY
+    ID, TRTMT, AGE, SEX, BMI,
+    KLEVEL, CREAT, DIABP, SYSBP,
+    HYPERTEN, CVD, WHF, DIG,
+    HOSP, HOSPDAYS, DEATH, DEATHDAY
   )
 # Convert variables to appropriate data types
 dig.df <- dig.df %>%
@@ -48,40 +34,54 @@ dig.df <- dig.df %>%
 # Label categorical variables
 dig.df <- dig.df %>%
   mutate(
-    TRTMT = factor(TRTMT,
-                   levels = c(0, 1),
-                   labels = c("Placebo", "Digoxin")),
-    SEX = factor(SEX,
-                 levels = c(1, 2),
-                 labels = c("Male", "Female")),
-    HYPERTEN = factor(HYPERTEN,
-                      levels = c(0, 1),
-                      labels = c("Without Hypertension",
-                                 "Hypertension")),
-    CVD = factor(CVD,
-                 levels = c(0, 1),
-                 labels = c("Without CVD Hospitalization",
-                            "CVD Hospitalization")),
-    WHF = factor(WHF,
-                 levels = c(0, 1),
-                 labels = c("Without Worsening Heart Failure",
-                            "Worsening Heart Failure")),
-    DIG = factor(DIG,
-                 levels = c(0, 1),
-                 labels = c("Without Digoxin Toxicity",
-                            "Digoxin Toxicity")),
-    HOSP = factor(HOSP,
-                  levels = c(0, 1),
-                  labels = c("Without Hospitalization",
-                             "Hospitalized")),
-    DEATH = factor(DEATH,
-                   levels = c(0, 1),
-                   labels = c("Alive", "Death"))
+    TRTMT = factor(
+      TRTMT,
+      levels = c(0, 1),
+      labels = c("Placebo", "Digoxin")
+    ),
+    SEX = factor(
+      SEX,
+      levels = c(1, 2),
+      labels = c("Male", "Female")
+    ),
+    HYPERTEN = factor(
+      HYPERTEN,
+      levels = c(0, 1),
+      labels = c("Without Hypertension", "Hypertension")
+    ),
+    CVD = factor(
+      CVD,
+      levels = c(0, 1),
+      labels = c("Without CVD Hospitalization",
+                 "CVD Hospitalization")
+    ),
+    WHF = factor(
+      WHF,
+      levels = c(0, 1),
+      labels = c("Without Worsening Heart Failure",
+                 "Worsening Heart Failure")
+    ),
+    DIG = factor(
+      DIG,
+      levels = c(0, 1),
+      labels = c("Without Digoxin Toxicity",
+                 "Digoxin Toxicity")
+    ),
+    HOSP = factor(
+      HOSP,
+      levels = c(0, 1),
+      labels = c("Without Hospitalization",
+                 "Hospitalized")
+    ),
+    DEATH = factor(
+      DEATH,
+      levels = c(0, 1),
+      labels = c("Alive", "Death")
+    )
   )
-
-# Define the server function
+# Define the server
 server <- function(input, output) {
-  # Filter the patient population
+  # Reactive filtering
   filtered_data <- reactive({
     data <- dig.df %>%
       filter(
@@ -102,40 +102,29 @@ server <- function(input, output) {
     }
     data
   })
-  
-  # Patient population
-  # Number of selected patients
+# Patient population overview
   output$patient_count <- renderText({
     nrow(filtered_data())
   })
-  
-  # Mean age
   output$mean_age <- renderText({
-    validate(
-      need(nrow(filtered_data()) > 0,
-           "No patients selected")
-    )
-    round(mean(filtered_data()$AGE,
-               na.rm = TRUE), 1)
+    if (nrow(filtered_data()) == 0) {
+      return("N/A")
+    }
+    round(mean(filtered_data()$AGE, na.rm = TRUE), 1)
   })
-  
-  # Number of Digoxin patients
   output$digoxin_count <- renderText({
     sum(filtered_data()$TRTMT == "Digoxin",
         na.rm = TRUE)
   })
-  
-  # Number of Placebo patients
   output$placebo_count <- renderText({
     sum(filtered_data()$TRTMT == "Placebo",
         na.rm = TRUE)
   })
-  
   # Age distribution
   output$age_plot <- renderPlot({
     validate(
       need(nrow(filtered_data()) > 0,
-           "No patients match the selected filters")
+           "No patients match the selected filters.")
     )
     ggplot(filtered_data(), aes(x = AGE)) +
       geom_histogram(
@@ -149,99 +138,86 @@ server <- function(input, output) {
       ) +
       theme_minimal()
   })
-  
-  # Clinical measurement comparison
+  #Clinical measurement comparison
   output$clinical_plot <- renderPlot({
-    req(input$clinical_variable,
-        input$compare_by)
+    req(input$clinical_variable, input$compare_by)
+    data <- filtered_data() %>%
+      filter(
+        !is.na(.data[[input$clinical_variable]]),
+        !is.na(.data[[input$compare_by]])
+      )
     validate(
-      need(nrow(filtered_data()) > 0,
-           "No patients match the selected filters")
+      need(nrow(data) > 0,
+           "No available data for this selection.")
     )
     ggplot(
-      filtered_data(),
+      data,
       aes(
         x = .data[[input$compare_by]],
         y = .data[[input$clinical_variable]],
         fill = .data[[input$compare_by]]
       )
     ) +
-      geom_boxplot(na.rm = TRUE) +
+      geom_boxplot() +
       labs(
-        x = NULL,
-        y = input$clinical_variable,
-        fill = "Group"
+        x = input$compare_by,
+        y = input$clinical_variable
+      ) +
+      theme_minimal() +
+      theme(legend.position = "none")
+  })
+  # Clinical outcome comparison
+  output$outcome_plot <- renderPlot({
+    req(input$outcome, input$compare_by)
+    data <- filtered_data() %>%
+      filter(
+        !is.na(.data[[input$outcome]]),
+        !is.na(.data[[input$compare_by]])
+      )
+    validate(
+      need(nrow(data) > 0,
+           "No available data for this selection.")
+    )
+    ggplot(
+      data,
+      aes(
+        x = .data[[input$compare_by]],
+        fill = .data[[input$outcome]]
+      )
+    ) +
+      geom_bar(position = "fill") +
+      scale_y_continuous(
+        labels = scales::percent
+      ) +
+      labs(
+        x = input$compare_by,
+        y = "Percentage of patients",
+        fill = "Clinical outcome"
       ) +
       theme_minimal()
   })
-  
-  # Calculate clinical outcome summaries
-  outcome_summary <- reactive({
+  # Clinical outcome summary table
+  output$outcome_table <- renderTable({
     req(input$outcome, input$compare_by)
-    data <- filtered_data()
-    # Identify the positive clinical outcome
-    event_label <- switch(
-      input$outcome,
-      CVD = "CVD Hospitalization",
-      WHF = "Worsening Heart Failure",
-      DIG = "Digoxin Toxicity",
-      HOSP = "Hospitalized",
-      DEATH = "Death"
-    )
-    req(event_label)
-    data %>%
+    filtered_data() %>%
       filter(
         !is.na(.data[[input$outcome]]),
         !is.na(.data[[input$compare_by]])
       ) %>%
       group_by(
-        Group = .data[[input$compare_by]]
+        Group = .data[[input$compare_by]],
+        Outcome = .data[[input$outcome]]
       ) %>%
       summarise(
         Patients = n(),
-        Events = sum(
-          .data[[input$outcome]] == event_label
-        ),
-        Percentage = round(
-          Events / Patients * 100, 1
-        ),
         .groups = "drop"
-      )
-  })
-  
-  # Clinical outcome comparison
-  output$outcome_plot <- renderPlot({
-    validate(
-      need(nrow(outcome_summary()) > 0,
-           "No outcome data available")
-    )
-    ggplot(
-      outcome_summary(),
-      aes(
-        x = Group,
-        y = Percentage,
-        fill = Group
-      )
-    ) +
-      geom_col() +
-      geom_text(
-        aes(label = paste0(Percentage, "%")),
-        vjust = -0.5
-      ) +
-      scale_y_continuous(
-        limits = c(0, 110),
-        breaks = seq(0, 100, 20)
-      ) +
-      labs(
-        x = NULL,
-        y = "Patients with outcome (%)",
-        fill = "Group"
-      ) +
-      theme_minimal()
-  })
-  
-  # Clinical outcome summary table
-  output$outcome_table <- renderTable({
-    outcome_summary()
+      ) %>%
+      group_by(Group) %>%
+      mutate(
+        Percentage = round(
+          Patients / sum(Patients) * 100, 1
+        )
+      ) %>%
+      ungroup()
   })
 }
