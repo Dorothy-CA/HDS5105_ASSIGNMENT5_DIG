@@ -100,24 +100,17 @@ server <- function(input, output) {
   # TAB 2 CLINICAL CHARACTERISTICS
   
   # Clinical measurement comparison
-  
   output$clinical_plot <- renderPlot({
-    
     req(input$clinical_variable, input$clinical_group)
-    
     data <- filtered_data() %>%
       filter(
         !is.na(.data[[input$clinical_variable]]),
         !is.na(.data[[input$clinical_group]])
       )
-    
     validate(
-      need(
-        nrow(data) > 0,
-        "No available data for this selection."
-      )
+      need(nrow(data) > 0,
+           "No available data for this selection.")
     )
-    
     ggplot(
       data,
       aes(
