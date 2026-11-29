@@ -58,6 +58,6 @@ dig.df <- dig.df %>%
 
 ```{r}
 # view selected variables
-view(dig.df)
+view(dig.df) 
 ```
 
