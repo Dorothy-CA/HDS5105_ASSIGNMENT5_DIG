@@ -1,8 +1,11 @@
-
 library(shiny)
 
 ui <- fluidPage(
-  # APPLICATION STYLING
+  
+  # ==========================================
+  # 1. APPLICATION STYLING
+  # ==========================================
+  
   tags$head(
     tags$style(HTML("
 
@@ -141,9 +144,43 @@ ui <- fluidPage(
         border-top: 1px solid #DCE4EC;
       }
 
+      /* Button styling */
+
+      .btn-primary {
+        background-color: #15354D;
+        border-color: #15354D;
+        color: white;
+        border-radius: 6px;
+        font-weight: 600;
+      }
+
+      .btn-primary:hover,
+      .btn-primary:focus {
+        background-color: #168A91;
+        border-color: #168A91;
+        color: white;
+      }
+
+      /* Age slider styling */
+
+      .irs-bar {
+        background: #168A91;
+        border-color: #168A91;
+      }
+
+      .irs-from,
+      .irs-to,
+      .irs-single {
+        background: #15354D;
+      }
+
     "))
   ),
-  # APPLICATION HEADER
+  
+  
+  # ==========================================
+  # 2. APPLICATION HEADER
+  # ==========================================
   
   div(
     class = "app-header",
@@ -161,11 +198,17 @@ ui <- fluidPage(
     )
   ),
   
-  # APPLICATION LAYOUT
+  
+  # ==========================================
+  # 3. APPLICATION LAYOUT
+  # ==========================================
   
   sidebarLayout(
     
+    
+    # ========================================
     # SIDEBAR: PATIENT FILTERS
+    # ========================================
     
     sidebarPanel(
       
@@ -178,6 +221,7 @@ ui <- fluidPage(
         "Select the patient population you wish to explore."
       ),
       
+      
       # Age range
       
       sliderInput(
@@ -188,24 +232,35 @@ ui <- fluidPage(
         value = c(21, 90)
       ),
       
+      
       # Sex
       
       radioButtons(
         inputId = "sex",
         label = "Select sex",
-        choices = c("All", "Male", "Female"),
+        choices = c(
+          "All",
+          "Male",
+          "Female"
+        ),
         selected = "All"
       ),
+      
       
       # Treatment group
       
       selectInput(
         inputId = "treatment",
         label = "Select treatment group",
-        choices = c("All", "Digoxin", "Placebo"),
+        choices = c(
+          "All",
+          "Digoxin",
+          "Placebo"
+        ),
         selected = "All",
         multiple = FALSE
       ),
+      
       
       # Hypertension status
       
@@ -222,6 +277,28 @@ ui <- fluidPage(
       
       hr(),
       
+      
+      # Reset patient filters
+      
+      actionButton(
+        inputId = "reset_filters",
+        label = "Reset All Filters",
+        icon = icon("refresh"),
+        class = "btn-primary",
+        width = "100%"
+      ),
+      
+      br(),
+      br(),
+      
+      p(
+        class = "description",
+        "Reset the patient filters to return to
+        the full study population."
+      ),
+      
+      hr(),
+      
       p(
         class = "description",
         "These filters apply to all three analytical tabs."
@@ -229,174 +306,266 @@ ui <- fluidPage(
       
     ),
     
+    
+    # ========================================
     # MAIN PANEL
+    # ========================================
     
     mainPanel(
       
       width = 9,
       
       tabsetPanel(
-        # About the Study tab
+        
+        
+        # ====================================
+        # TAB 1: ABOUT THE STUDY
+        # ====================================
         
         tabPanel(
+          
           "About the Study",
           
           br(),
           
-          h3("About the DIG Trial"),
-          
-          p(
-            "The Digitalis Investigation Group (DIG) Trial
-    investigated the effects of digoxin on clinical
-    outcomes in patients with heart failure."
+          div(
+            class = "content-panel",
+            
+            h3("About the DIG Trial"),
+            
+            p(
+              "The Digitalis Investigation Group (DIG) Trial
+              investigated the effects of digoxin on clinical
+              outcomes in patients with heart failure."
+            ),
+            
+            p(
+              "The dataset explored in this application
+              contains information on 6,800 patients
+              allocated to either digoxin or placebo."
+            )
           ),
           
-          p(
-            "The dataset explored in this application contains
-    information on 6,800 patients allocated to either
-    digoxin or placebo."
-          ),
           
-          hr(),
-          
-          # Study population
+          # Original study population
           
           fluidRow(
             
             column(
               4,
-              wellPanel(
+              
+              div(
+                class = "summary-card",
+                
                 h4("Study Participants"),
-                h2("6,800")
+                
+                div(
+                  class = "summary-value",
+                  "6,800"
+                )
               )
             ),
             
             column(
               4,
-              wellPanel(
+              
+              div(
+                class = "summary-card digoxin-card",
+                
                 h4("Digoxin Group"),
-                h2("3,397")
+                
+                div(
+                  class = "summary-value",
+                  "3,397"
+                )
               )
             ),
             
             column(
               4,
-              wellPanel(
+              
+              div(
+                class = "summary-card placebo-card",
+                
                 h4("Placebo Group"),
-                h2("3,403")
+                
+                div(
+                  class = "summary-value",
+                  "3,403"
+                )
               )
             )
             
           ),
           
-          hr(),
           
-          # Application purpose
+          # Application objectives
           
-          h3("Application Objectives"),
-          
-          p(
-            "The DIG Trial Explorer is an interactive clinical
-    data application designed to facilitate the
-    exploration of patient characteristics, clinical
-    measurements and treatment outcomes."
+          div(
+            class = "content-panel",
+            
+            h3("Application Objectives"),
+            
+            p(
+              "The DIG Trial Explorer is an interactive
+              clinical data application designed to
+              facilitate the exploration of patient
+              characteristics, clinical measurements
+              and treatment outcomes."
+            ),
+            
+            p(
+              "The application uses interactive
+              visualisations, summary statistics and
+              clinical outcome tables to make clinical
+              trial data accessible and understandable."
+            )
           ),
           
-          p(
-            "The application uses interactive visualisations,
-    summary statistics and clinical outcome tables
-    to make clinical trial data accessible and
-    understandable."
-          ),
-          
-          hr(),
           
           # Navigation guidance
           
-          h3("Explore the Application"),
-          
-          h4("1. Population Overview"),
-          
-          p(
-            "Explore patient demographics, age distribution
-    and treatment group composition."
+          div(
+            class = "content-panel",
+            
+            h3("Explore the Application"),
+            
+            h4("1. Population Overview"),
+            
+            p(
+              "Explore patient demographics, age
+              distribution and treatment group composition."
+            ),
+            
+            hr(),
+            
+            h4("2. Clinical Characteristics"),
+            
+            p(
+              "Investigate body mass index, serum
+              potassium, serum creatinine and blood
+              pressure across different patient groups."
+            ),
+            
+            hr(),
+            
+            h4("3. Treatment and Outcomes"),
+            
+            p(
+              "Compare mortality, hospitalization,
+              cardiovascular hospitalization, worsening
+              heart failure hospitalization and digoxin
+              toxicity hospitalization."
+            )
           ),
           
-          h4("2. Clinical Characteristics"),
-          
-          p(
-            "Investigate body mass index, serum potassium,
-    serum creatinine and blood pressure across
-    different patient groups."
-          ),
-          
-          h4("3. Treatment and Outcomes"),
-          
-          p(
-            "Compare mortality, hospitalization,
-    cardiovascular hospitalization, worsening
-    heart failure hospitalization and digoxin
-    toxicity hospitalization."
-          ),
-          
-          hr(),
           
           # User guidance
           
-          h3("How to Use the Application"),
-          
-          p(
-            "Use the patient filters to select a population
-    of interest. Navigate between the analytical tabs
-    and select clinical measurements, outcomes and
-    comparison groups to explore relationships
-    within the dataset."
+          div(
+            class = "content-panel",
+            
+            h3("How to Use the Application"),
+            
+            tags$ol(
+              
+              tags$li(
+                "Use the patient filters to select
+                a population of interest."
+              ),
+              
+              tags$li(
+                "Navigate between the three
+                analytical tabs."
+              ),
+              
+              tags$li(
+                "Select clinical measurements,
+                outcomes and comparison groups."
+              ),
+              
+              tags$li(
+                "Download the clinical outcome
+                summary as a CSV file."
+              ),
+              
+              tags$li(
+                "Use Reset All Filters to return
+                to the full study population."
+              )
+              
+            )
           ),
           
-          hr(),
           
           # Design philosophy
           
-          h3("Design Philosophy"),
-          
-          p(
-            "A user-centred design approach guides the
-    application layout and functionality.
-    Intuitive controls, consistent navigation and
-    informative visualisations support efficient
-    exploration of clinical trial data without
-    requiring programming knowledge."
+          div(
+            class = "content-panel",
+            
+            h3("Design Philosophy"),
+            
+            p(
+              "A user-centred design approach guides
+              the application layout and functionality.
+              Intuitive controls, consistent navigation
+              and informative visualisations support
+              efficient exploration of clinical trial
+              data without requiring programming knowledge."
+            ),
+            
+            p(
+              "The modular structure of the application
+              provides a foundation for future adaptation
+              to other clinical trial datasets and
+              healthcare research applications."
+            )
           ),
           
-          hr(),
           
-          # Limitations
+          # Interpretation and limitations
           
-          h3("Interpretation and Limitations"),
-          
-          p(
-            "The application provides descriptive and
-    exploratory analyses. Observed differences
-    do not independently establish statistical
-    significance or provide clinical treatment
-    recommendations."
+          div(
+            class = "content-panel",
+            
+            h3("Interpretation and Limitations"),
+            
+            p(
+              "The application provides descriptive and
+              exploratory analyses. Observed differences
+              do not independently establish statistical
+              significance or provide clinical treatment
+              recommendations."
+            ),
+            
+            p(
+              "The study population figures on this page
+              describe the original dataset and do not
+              change when patient filters are applied."
+            )
           ),
           
-          hr(),
           
           # Acknowledgements
           
-          h3("About the Developers"),
-          
-          p("Developed by Dorothy Aseru and Ahmad."),
-          
-          p("HDS5105 - Assignment 5"),
-          
-          p("University of Galway, 2026")
+          div(
+            class = "content-panel",
+            
+            h3("About the Developers"),
+            
+            p("Developed by Dorothy Aseru and Ahmad."),
+            
+            p("HDS5105 - Assignment 5"),
+            
+            p("University of Galway, 2026")
+          )
           
         ),
         
-        # TAB1POPULATION OVERVIEW
+        
+        # ====================================
+        # TAB 2: POPULATION OVERVIEW
+        # ====================================
         
         tabPanel(
           
@@ -410,15 +579,19 @@ ui <- fluidPage(
             of the selected trial participants."
           ),
           
+          
           # Patient summary cards
           
           fluidRow(
             
             column(
               3,
+              
               div(
                 class = "summary-card",
+                
                 h4("Patients Selected"),
+                
                 div(
                   class = "summary-value",
                   textOutput("patient_count")
@@ -428,9 +601,12 @@ ui <- fluidPage(
             
             column(
               3,
+              
               div(
                 class = "summary-card",
+                
                 h4("Mean Age (years)"),
+                
                 div(
                   class = "summary-value",
                   textOutput("mean_age")
@@ -440,9 +616,12 @@ ui <- fluidPage(
             
             column(
               3,
+              
               div(
                 class = "summary-card digoxin-card",
+                
                 h4("Digoxin Patients"),
+                
                 div(
                   class = "summary-value",
                   textOutput("digoxin_count")
@@ -452,9 +631,12 @@ ui <- fluidPage(
             
             column(
               3,
+              
               div(
                 class = "summary-card placebo-card",
+                
                 h4("Placebo Patients"),
+                
                 div(
                   class = "summary-value",
                   textOutput("placebo_count")
@@ -464,7 +646,8 @@ ui <- fluidPage(
             
           ),
           
-          # Age distribution
+          
+          # Age distribution histogram
           
           div(
             class = "content-panel",
@@ -485,7 +668,10 @@ ui <- fluidPage(
           
         ),
         
-        # TAB2 CLINICAL CHARACTERISTICS
+        
+        # ====================================
+        # TAB 3: CLINICAL CHARACTERISTICS
+        # ====================================
         
         tabPanel(
           
@@ -499,6 +685,7 @@ ui <- fluidPage(
             their distributions across patient groups."
           ),
           
+          
           # Clinical exploration controls
           
           wellPanel(
@@ -511,6 +698,7 @@ ui <- fluidPage(
                 selectInput(
                   inputId = "clinical_variable",
                   label = "Select clinical measurement",
+                  
                   choices = c(
                     "Body mass index" = "BMI",
                     "Serum potassium" = "KLEVEL",
@@ -518,6 +706,7 @@ ui <- fluidPage(
                     "Systolic blood pressure" = "SYSBP",
                     "Diastolic blood pressure" = "DIABP"
                   ),
+                  
                   selected = "CREAT"
                 )
               ),
@@ -528,11 +717,13 @@ ui <- fluidPage(
                 selectInput(
                   inputId = "clinical_group",
                   label = "Compare by",
+                  
                   choices = c(
                     "Treatment group" = "TRTMT",
                     "Sex" = "SEX",
                     "Hypertension status" = "HYPERTEN"
                   ),
+                  
                   selected = "TRTMT"
                 )
               )
@@ -540,6 +731,7 @@ ui <- fluidPage(
             )
             
           ),
+          
           
           # Clinical measurement comparison
           
@@ -563,7 +755,10 @@ ui <- fluidPage(
           
         ),
         
-        # TAB3 TREATMENT AND OUTCOMES
+        
+        # ====================================
+        # TAB 4: TREATMENT AND OUTCOMES
+        # ====================================
         
         tabPanel(
           
@@ -577,6 +772,7 @@ ui <- fluidPage(
             other clinical outcomes across patient groups."
           ),
           
+          
           # Outcome exploration controls
           
           wellPanel(
@@ -589,6 +785,7 @@ ui <- fluidPage(
                 selectInput(
                   inputId = "outcome",
                   label = "Select clinical outcome",
+                  
                   choices = c(
                     "Mortality" = "DEATH",
                     "Any hospitalization" = "HOSP",
@@ -596,6 +793,7 @@ ui <- fluidPage(
                     "Worsening heart failure hospitalization" = "WHF",
                     "Digoxin toxicity hospitalization" = "DIG"
                   ),
+                  
                   selected = "WHF"
                 )
               ),
@@ -606,11 +804,13 @@ ui <- fluidPage(
                 selectInput(
                   inputId = "compare_by",
                   label = "Compare by",
+                  
                   choices = c(
                     "Treatment group" = "TRTMT",
                     "Sex" = "SEX",
                     "Hypertension status" = "HYPERTEN"
                   ),
+                  
                   selected = "TRTMT"
                 )
               )
@@ -618,6 +818,7 @@ ui <- fluidPage(
             )
             
           ),
+          
           
           # Clinical outcome comparison
           
@@ -638,6 +839,7 @@ ui <- fluidPage(
             )
           ),
           
+          
           # Clinical outcome summary table
           
           div(
@@ -646,7 +848,11 @@ ui <- fluidPage(
             h3("Clinical Outcome Summary"),
             
             tableOutput("outcome_table"),
+            
             br(),
+            
+            
+            # Download outcome summary
             
             downloadButton(
               outputId = "download_summary",
@@ -660,8 +866,16 @@ ui <- fluidPage(
             
             p(
               class = "description",
+              "Download the clinical outcome summary
+              for your selected patient population
+              and comparison group."
+            ),
+            
+            p(
+              class = "description",
               "The table summarizes patient counts and
-              outcome percentages within each comparison group."
+              outcome percentages within each
+              comparison group."
             )
           )
           

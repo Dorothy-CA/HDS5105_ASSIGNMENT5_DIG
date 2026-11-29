@@ -1,7 +1,41 @@
 server <- function(input, output, session) {
   
+  
   # ==========================================
-  # 1. PREPARE DATA FOR THE APPLICATION
+  # 1. RESET PATIENT FILTERS
+  # ==========================================
+  
+  observeEvent(input$reset_filters, {
+    
+    updateSliderInput(
+      session,
+      inputId = "age",
+      value = c(21, 90)
+    )
+    
+    updateRadioButtons(
+      session,
+      inputId = "sex",
+      selected = "All"
+    )
+    
+    updateSelectInput(
+      session,
+      inputId = "treatment",
+      selected = "All"
+    )
+    
+    updateRadioButtons(
+      session,
+      inputId = "hypertension",
+      selected = "All"
+    )
+    
+  })
+  
+  
+  # ==========================================
+  # 2. PREPARE DATA FOR THE APPLICATION
   # ==========================================
   
   # Convert numeric codes or existing labels
@@ -97,7 +131,7 @@ server <- function(input, output, session) {
   
   
   # ==========================================
-  # 2. REACTIVE PATIENT FILTERS
+  # 3. REACTIVE PATIENT FILTERS
   # ==========================================
   
   filtered_data <- reactive({
@@ -110,6 +144,7 @@ server <- function(input, output, session) {
     )
     
     data <- app_data
+    
     
     # Filter by age
     
@@ -149,6 +184,9 @@ server <- function(input, output, session) {
         filter(HYPERTEN == input$hypertension)
       
     }
+    
+    
+    # Return filtered dataset
     
     data
     
@@ -399,7 +437,7 @@ server <- function(input, output, session) {
   
   
   # ==========================================
-  # 3. REACTIVE CLINICAL OUTCOME SUMMARY
+  # 4. REACTIVE CLINICAL OUTCOME SUMMARY
   # ==========================================
   
   outcome_summary <- reactive({
@@ -443,7 +481,7 @@ server <- function(input, output, session) {
   
   
   # ==========================================
-  # 4. CLINICAL OUTCOME BAR CHART
+  # 5. CLINICAL OUTCOME BAR CHART
   # ==========================================
   
   output$outcome_plot <- renderPlot({
@@ -526,7 +564,7 @@ server <- function(input, output, session) {
   
   
   # ==========================================
-  # 5. CLINICAL OUTCOME SUMMARY TABLE
+  # 6. CLINICAL OUTCOME SUMMARY TABLE
   # ==========================================
   
   output$outcome_table <- renderTable({
@@ -553,7 +591,7 @@ server <- function(input, output, session) {
   
   
   # ==========================================
-  # 6. DOWNLOAD CLINICAL OUTCOME SUMMARY
+  # 7. DOWNLOAD CLINICAL OUTCOME SUMMARY
   # ==========================================
   
   output$download_summary <- downloadHandler(
