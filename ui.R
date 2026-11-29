@@ -223,7 +223,8 @@ ui <- fluidPage(
       hr(),
       
       p(
-        class = "description"
+        class = "description",
+        "These filters apply to all three analytical tabs."
       )
       
     ),
@@ -645,6 +646,17 @@ ui <- fluidPage(
             h3("Clinical Outcome Summary"),
             
             tableOutput("outcome_table"),
+            br(),
+            
+            downloadButton(
+              outputId = "download_summary",
+              label = "Download Summary (CSV)",
+              icon = icon("download"),
+              class = "btn-primary"
+            ),
+            
+            br(),
+            br(),
             
             p(
               class = "description",
