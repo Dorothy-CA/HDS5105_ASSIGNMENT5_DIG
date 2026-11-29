@@ -96,6 +96,61 @@ ui <- fluidPage(
     
     mainPanel(
       
+      # Patient population overview
+      h3("Patient Population Overview"),
+      
+      fluidRow(
+        
+        column(3,
+               h4("Patients Selected"),
+               textOutput("patient_count")
+        ),
+        
+        column(3,
+               h4("Mean Age"),
+               textOutput("mean_age")
+        ),
+        
+        column(3,
+               h4("Digoxin Patients"),
+               textOutput("digoxin_count")
+        ),
+        
+        column(3,
+               h4("Placebo Patients"),
+               textOutput("placebo_count")
+        )
+        
+      ),
+      
+      hr(),
+      
+      # Age distribution
+      h3("Age Distribution"),
+      
+      plotOutput("age_plot"),
+      
+      hr(),
+      
+      # Clinical measurement comparison
+      h3("Clinical Measurement Comparison"),
+      
+      plotOutput("clinical_plot"),
+      
+      hr(),
+      
+      # Clinical outcome comparison
+      h3("Clinical Outcome Comparison"),
+      
+      plotOutput("outcome_plot"),
+      
+      hr(),
+      
+      # Clinical outcome summary table
+      h3("Clinical Outcome Summary"),
+      
+      tableOutput("outcome_table")
+      
     )
     
   )
