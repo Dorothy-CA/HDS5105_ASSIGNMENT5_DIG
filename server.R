@@ -64,4 +64,14 @@ view(dig.df)
 ```{r}
 install.packages("shiny")
 ```
-
+dig.df <- dig.df %>%
+  mutate(
+    TRTMT = factor(TRTMT, levels = c(0, 1), labels = c("Placebo", "Treatment")),
+    SEX = factor(SEX, levels = c(1, 2), labels = c("Male", "Female")),
+    HYPERTEN = factor(HYPERTEN, levels = c(0, 1), labels = c("Without Hypertension", "Hypertension")),
+    CVD = factor(CVD, levels = c(0, 1), labels = c("Without CVD Hospitalization", "CVD Hospitalization")),
+    WHF = factor(WHF, levels = c(0, 1), labels = c("Without Worsening Heart Failure", "Worsening Heart Failure")),
+    DIG = factor(DIG, levels = c(0, 1), labels = c("Without Digoxin Toxicity", "Digoxin Toxicity")),
+    HOSP = factor(HOSP, levels = c(0, 1), labels = c("Without Hospitalization", "Hospitalized")),
+    DEATH = factor(DEATH, levels = c(0, 1), labels = c("Alive", "Death"))
+  )
