@@ -9,6 +9,8 @@ ui <- fluidPage(
     
     sidebarPanel(
       
+      h4("Patient demographics"),
+      
       # Age range
       sliderInput(
         inputId = "age",
@@ -26,6 +28,10 @@ ui <- fluidPage(
         selected = "All"
       ),
       
+      hr(),
+      
+      h4("Treatment group"),
+      
       # Treatment group
       selectInput(
         inputId = "treatment",
@@ -33,6 +39,28 @@ ui <- fluidPage(
         choices = c("All", "Digoxin", "Placebo"),
         selected = "All",
         multiple = FALSE
+      ),
+      
+      hr(),
+      
+      h4("Clinical characteristics"),
+      
+      # Body mass index
+      sliderInput(
+        inputId = "bmi",
+        label = "Select BMI range (kg/m²)",
+        min = 14,
+        max = 63,
+        value = c(14, 63),
+        step = 0.5
+      ),
+      
+      # Hypertension
+      radioButtons(
+        inputId = "hypertension",
+        label = "History of high blood pressure",
+        choices = c("All", "Yes", "No"),
+        selected = "All"
       )
       
     ),
@@ -44,4 +72,3 @@ ui <- fluidPage(
   )
   
 )
-
