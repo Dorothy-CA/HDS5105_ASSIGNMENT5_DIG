@@ -1,15 +1,8 @@
----
-  title: '# HDS5105_ASSIGNMENT5_DIG Trial Shiny Application'
-author: "Ahmad (26263509) & Dorothy (26247328)"
-date: "2026-11-29"
-output: html_document
---- 
-  ```{r}
+library(shiny)
+library(tidyverse)
 # Read in the DIG.csv file and store it in dig.df
-dig.df <- read_csv("DIG.csv")
-```
+dig.df <- read_csv("data/DIG.csv")
 
-```{r}
 # We should stick to the recommended variables from Assignment 4
 # Select the specific 17 variables required
 dig.df <- dig.df %>%
@@ -54,19 +47,10 @@ dig.df <- dig.df %>%
     DEATH = as.numeric(DEATH),
     DEATHDAY = as.numeric(DEATHDAY)
   )
-```
 
-```{r}
-# view selected variables
-view(dig.df) 
-```
-
-```{r}
-install.packages("shiny")
-```
 dig.df <- dig.df %>%
   mutate(
-    TRTMT = factor(TRTMT, levels = c(0, 1), labels = c("Placebo", "Treatment")),
+    TRTMT = factor(TRTMT, levels = c(0, 1),labels = c("Placebo", "Digoxin")),
     SEX = factor(SEX, levels = c(1, 2), labels = c("Male", "Female")),
     HYPERTEN = factor(HYPERTEN, levels = c(0, 1), labels = c("Without Hypertension", "Hypertension")),
     CVD = factor(CVD, levels = c(0, 1), labels = c("Without CVD Hospitalization", "CVD Hospitalization")),
@@ -75,3 +59,7 @@ dig.df <- dig.df %>%
     HOSP = factor(HOSP, levels = c(0, 1), labels = c("Without Hospitalization", "Hospitalized")),
     DEATH = factor(DEATH, levels = c(0, 1), labels = c("Alive", "Death"))
   )
+
+server <- function(input, output) {
+  
+} 
