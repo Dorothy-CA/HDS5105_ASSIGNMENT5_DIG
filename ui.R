@@ -65,10 +65,22 @@ ui <- fluidPage(
       
     ),
     
+      # Select Clinical Measurement
+      selectInput(
+        inputId = "clinical", 
+        label = "Select clinical measurement",
+        choices = c("Body mass index" = "BMI", 
+                    "Serum potassium" = "KLEVEL",
+                    "Serum creatinine" = "CREAT",
+                    "Systolic blood pressure" = "SYSBP",
+                    "Diastolic blood pressure" = "DIABP")
+      )
+  ),
+    
     mainPanel(
       
     )
     
   )
   
-)
+
