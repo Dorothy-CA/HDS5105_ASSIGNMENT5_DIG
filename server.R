@@ -259,7 +259,7 @@ server <- function(input, output, session) {
   
   # Age distribution histogram
   
-  output$age_plot <- renderPlot({
+  output$age_plot <- renderPlotly ({
     
     data <- filtered_data()
     
@@ -270,7 +270,9 @@ server <- function(input, output, session) {
       )
     )
     
-    ggplot(data, aes(x = AGE)) +
+    p <- ggplot(
+      data, 
+      aes(x = AGE),) +
       
       geom_histogram(
         binwidth = 5,
@@ -281,10 +283,23 @@ server <- function(input, output, session) {
       labs(
         title = "Age Distribution of Selected Patients",
         x = "Age (years)",
-        y = "Number of Patients"
+        y = "Number of Patients",
+        caption = "Source: Digitalis Investigation Group (DIG) Trial"
       ) +
       
       theme_minimal()
+    
+    ggplotly(p) %>%
+      config(
+        displaylogo = FALSE, # to removes the small Plotly logo link from the toolbar so the chart looks cleaner
+        # Hide tools that do not make any relevancy on histogram like lasso/box selection tools, while keeping the rest
+        modeBarButtonsToRemove = list(
+          "lasso2d",
+          "select2d",
+          "autoScale2d"
+        )
+      )
+    
     
   })
   

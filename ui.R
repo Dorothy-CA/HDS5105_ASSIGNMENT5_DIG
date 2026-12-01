@@ -654,7 +654,7 @@ ui <- fluidPage(
             
             h3("Age Distribution"),
             
-            plotOutput(
+            plotlyOutput(
               "age_plot",
               height = "400px"
             ),
@@ -663,6 +663,11 @@ ui <- fluidPage(
               class = "description",
               "The histogram shows the age distribution
               of patients matching the selected filters."
+            ),
+            p(
+              class = "caption",
+              style = "font-size :0.85em; color: #666;",
+              "Source: Digitalis Investigation Group (DIG) Trial"
             )
           )
           
