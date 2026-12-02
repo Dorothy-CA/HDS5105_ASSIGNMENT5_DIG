@@ -5,6 +5,14 @@ date: "2026-11-29"
 output: html_document
 --- 
 ```{r}
+library(shiny)
+library(tidyverse)
+library(dplyr)
+library(plotly)
+```
+
+
+```{r}
 # Read in the DIG.csv file and store it in dig.df
 dig.df <- read_csv("data/DIG.csv")
 ```
@@ -92,11 +100,4 @@ dig.df <- dig.df %>%
   )
 ```
 
-
-```{r}
-```
-
-
-```{r}
-```
 

@@ -1,9 +1,13 @@
+#Load packages
+library(shiny)
+library(tidyverse)
+library(dplyr)
+library(plotly)
+#Load the DIG data trial
+DIG <- read_csv("data/DIG.csv")
 server <- function(input, output, session) {
   
-  
-  # ==========================================
   # 1. RESET PATIENT FILTERS
-  # ==========================================
   
   observeEvent(input$reset_filters, {
     
@@ -33,10 +37,7 @@ server <- function(input, output, session) {
     
   })
   
-  
-  # ==========================================
   # 2. PREPARE DATA FOR THE APPLICATION
-  # ==========================================
   
   # Convert numeric codes or existing labels
   # into correctly labelled factors
@@ -129,10 +130,7 @@ server <- function(input, output, session) {
       
     )
   
-  
-  # ==========================================
   # 3. REACTIVE PATIENT FILTERS
-  # ==========================================
   
   filtered_data <- reactive({
     
@@ -192,20 +190,14 @@ server <- function(input, output, session) {
     
   })
   
-  
-  # ==========================================
+
   # TAB 1: ABOUT THE STUDY
-  # ==========================================
-  
   # Static information displayed in ui.R.
   # No server outputs required.
   
   
-  # ==========================================
   # TAB 2: POPULATION OVERVIEW
-  # ==========================================
-  
-  
+
   # Total patient count
   
   output$patient_count <- renderText({
@@ -303,11 +295,7 @@ server <- function(input, output, session) {
     
   })
   
-  
-  # ==========================================
   # TAB 3: CLINICAL CHARACTERISTICS
-  # ==========================================
-  
   
   # Clinical measurement labels
   
@@ -432,10 +420,7 @@ server <- function(input, output, session) {
     
   })
   
-  
-  # ==========================================
   # TAB 4: TREATMENT AND OUTCOMES
-  # ==========================================
   
   
   # Clinical outcome labels
@@ -450,10 +435,7 @@ server <- function(input, output, session) {
     
   )
   
-  
-  # ==========================================
   # 4. REACTIVE CLINICAL OUTCOME SUMMARY
-  # ==========================================
   
   outcome_summary <- reactive({
     
@@ -494,10 +476,7 @@ server <- function(input, output, session) {
     
   })
   
-  
-  # ==========================================
   # 5. CLINICAL OUTCOME BAR CHART
-  # ==========================================
   
   output$outcome_plot <- renderPlot({
     
@@ -577,10 +556,7 @@ server <- function(input, output, session) {
     
   })
   
-  
-  # ==========================================
   # 6. CLINICAL OUTCOME SUMMARY TABLE
-  # ==========================================
   
   output$outcome_table <- renderTable({
     
@@ -604,10 +580,7 @@ server <- function(input, output, session) {
   
   )
   
-  
-  # ==========================================
   # 7. DOWNLOAD CLINICAL OUTCOME SUMMARY
-  # ==========================================
   
   output$download_summary <- downloadHandler(
     
