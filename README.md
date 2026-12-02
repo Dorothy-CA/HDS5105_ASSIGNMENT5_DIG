@@ -117,9 +117,12 @@ open ui.R or server.R and click Run App.
 
 ## Live Application
 
-The application will be hosted on shinyapps.io.
+The DIG Trial Explorer is deployed on shinyapps.io and can be accessed using the link below:
 
-Application link,  To be added following deployment.
+(https://dorothy-aseru25.shinyapps.io/dig-trial-explorer/)
+
+The application is accessible through a web browser without requiring R or RStudio installation.
+
 
 ## Collaboration
 
